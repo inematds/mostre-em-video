@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Montador do pedido com limite · Mostre em vídeo · INEMA</title>
+<style>
+:root{--bg:#0c0c10;--card:#16161e;--line:#272730;--txt:#e9e9ee;--mut:#9a9aa6;--amb:#FACC15;--bad:#F0918A}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 Inter,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+h1{font-family:Sora,system-ui,sans-serif;font-size:1.7rem;margin:.2em 0}
+p.mut{color:var(--mut)}
+label{display:block;font-weight:700;margin:18px 0 6px}
+label small{display:block;font-weight:400;color:var(--mut)}
+textarea,input{width:100%;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+textarea{min-height:70px}
+button{background:var(--amb);color:#1a1206;border:0;border-radius:10px;padding:11px 18px;font:700 1rem Sora,system-ui,sans-serif;cursor:pointer;margin-top:18px}
+button.sec{background:transparent;color:var(--txt);border:1px solid var(--line)}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-height:60px}
+.falta{color:var(--bad)}.aviso{color:var(--amb)}
+a{color:var(--amb)}
+</style>
+</head>
+<body>
+<main>
+<p class="mut"><a href="../guia/">← Guia Mostre em vídeo</a> · INEMA.CLUB</p>
+<h1>Montador do pedido com limite</h1>
+<p class="mut">Preencha as três partes. O pedido só sai quando as três estão escritas. Nada é enviado: tudo fica no seu navegador.</p>
+
+<label for="video">Vídeo que você vai mandar (opcional)<small>Ex.: gravação da tela do cliente, 40 segundos, com a fala dele</small></label>
+<input id="video" placeholder="Deixe em branco se não tiver vídeo">
+
+<label for="pronto">1. O que eu quero pronto<small>O resultado que você vai conferir no fim</small></label>
+<textarea id="pronto">Ache o erro que aparece neste vídeo e corrija.</textarea>
+
+<label for="naoMexer">2. Onde a IA não pode mexer<small>Arquivos, pastas, contas ou ações proibidas</small></label>
+<textarea id="naoMexer">Trabalhe só na cópia, não apague nada.</textarea>
+
+<label for="parar">3. Quando ela tem que parar e me chamar<small>O ponto em que ela espera o seu sim</small></label>
+<textarea id="parar">Pare antes de publicar, pra eu conferir.</textarea>
+
+<button id="montar">Montar o pedido</button>
+<div id="msgs"></div>
+<pre id="saida" aria-live="polite"></pre>
+<button id="copiar" class="sec">Copiar o pedido</button>
+</main>
+<script src="montador.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function monta(){
+    var r=Montador.montarPedido({video:$('video').value,pronto:$('pronto').value,naoMexer:$('naoMexer').value,parar:$('parar').value});
+    var h='';
+    if(r.faltando.length) h+='<p class="falta">Falta: '+r.faltando.join(', ')+'.</p>';
+    r.avisos.forEach(function(a){h+='<p class="aviso">'+a.replace(/</g,'&lt;')+'</p>'});
+    $('msgs').innerHTML=h;
+    $('saida').textContent=r.texto;
+  }
+  $('montar').onclick=monta;
+  $('copiar').onclick=function(){
+    var t=$('saida').textContent;if(!t){monta();t=$('saida').textContent}
+    if(t&&navigator.clipboard){navigator.clipboard.writeText(t);this.textContent='Copiado ✓';var b=this;setTimeout(function(){b.textContent='Copiar o pedido'},1600)}
+  };
+  monta();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muéstralo en video — deja de explicarle todo por escrito a la IA</title>
+<meta name="description" content="Graba tu pantalla y explica lo que pasa mientras grabas. Así la IA puede ver y oír el problema. Cuando vaya a trabajar sola, dale una instrucción con límites claros. Kit gratis de INEMA.">
+<meta property="og:title" content="Muéstralo en video: deja de explicar todo por escrito">
+<meta property="og:description" content="Graba tu pantalla y habla. La IA ve y oye lo que pasa. Luego, dale una instrucción con límites claros. Gratis en inema.club.">
+<meta property="og:image" content="https://inematds.github.io/mostre-em-video/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/mostre-em-video/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/mostre-em-video/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/mostre-em-video/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.scan [data-at]{opacity:.4;transform:translateY(4px);transition:opacity .35s,transform .35s}
+.scan [data-at].on{opacity:1;transform:none}
+.c3{padding:6px 0}
+.c3-trilha{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.c3-trilha li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:600 .92rem Sora,sans-serif}
+.c3-trilha .c3-pare{background:#ef4444;color:#fff;border-color:#ef4444;text-align:center;letter-spacing:.12em}
+.c3-trilha .c3-pub{opacity:.35;border-style:dashed}
+.c3-balao{margin:12px 0 0;background:var(--amb);color:#1a1206;border-radius:12px 12px 12px 2px;padding:10px 12px;font:600 .9rem Sora,sans-serif}
+.m1{padding:6px 0}
+.m1-barra{height:8px;border-radius:999px;background:var(--line);overflow:hidden;margin-bottom:12px}
+.m1-prog{display:block;height:100%;width:70%;background:#ef4444}
+.m1-marcas{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.m1-marcas li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.92rem}
+.m1-marcas b{font-family:"JetBrains Mono",monospace;color:var(--amb);margin-right:6px}
+.m2{display:grid;gap:8px;padding:6px 0}
+.m2 p{margin:0;border-radius:12px;padding:9px 12px;font-size:.92rem;max-width:92%}
+.m2-voce{justify-self:end;background:var(--amb);color:#1a1206;font-weight:600}
+.m2-ia{background:var(--card);border:1px solid var(--line)}
+.m2-ia b{font-family:"JetBrains Mono",monospace;color:var(--amb);margin-right:6px}
+.m2-duvida{border-style:dashed}
+@media (prefers-reduced-motion:reduce){.scan [data-at]{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🎥 Muéstralo en video</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones"><a href="#jeitos">3 pasos</a><a href="#importantes">Preguntas</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Muéstralo en video</span> <span class="esp">El nuevo GPT-6.3 Astra ve y oye tu video</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Evita los textos largos.</span> <span class="l">Graba la pantalla.</span> <span class="l">La IA ve y oye el error.</span></span>
+</h1>
+<p class="lead">Una captura de pantalla no tiene sonido ni movimiento. Y si un aviso parpadea, puede desaparecer antes de que logres mostrarlo. GPT-6.3 Astra, que OpenAI lanzó el 11 de diciembre de 2026, entiende el video y el audio. Graba la pantalla mientras explicas lo que pasa y pregunta qué apareció justo cuando ocurrió el error. Si dejas que la IA lo corrija por su cuenta, ponle un límite y revisa el resultado.</p>
+</div>
+<figure class="f2"><img alt="Banner de Muéstralo en video: graba la pantalla, explica lo que pasa y dale a la IA una instrucción con límite" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar la instrucción y empezar</a>
+<a class="btn ghost" href="../../kit/">Armar la instrucción con límite</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gratis. La herramienta para armar la instrucción funciona en el navegador y no envía nada.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Necesitas una IA que acepte videos y un grabador de pantalla. Tu celular y tu computadora ya traen uno.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>La herramienta pasó 6 de 6 pruebas el 16 de diciembre de 2026.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Celular grabando la pantalla de una computadora portátil con un aviso de error en rojo" height="756" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">En una frase</p>
+<p class="frase"><strong>Quieres que la IA entienda el problema a la primera, sin tres párrafos de explicación.</strong> Este kit gratuito incluye tres cosas:</p>
+<ul class="tres-j">
+<li>la guía de grabación: cómo grabar de 30 a 90 segundos para mostrar el error, con sonido y sin datos personales;</li>
+<li>la instrucción para enviar con el video: la IA primero dice qué vio y qué oyó, indica en qué segundo pasó y después propone una solución;</li>
+<li>el generador de instrucciones con límites: indicas qué quieres que haga la IA, qué debe dejar intacto y cuándo debe parar. El generador arma el texto.</li>
+</ul>
+<p class="mut">Sirve para cualquier IA que acepte videos. El generador funciona en el navegador, sin instalar nada.</p>
+<h2 style="margin-top:44px">Qué cambia cuando la IA ve y oye</h2>
+<p class="sub">Hasta ahora, la IA recibía lo que escribías o una captura de pantalla. GPT-6.3 Astra, que OpenAI lanzó el 11 de diciembre de 2026, puede ver el movimiento y escuchar el sonido del video. En una prueba de OpenAI, analizó un partido de tenis grabado con una sola cámara. Escuchó cada golpe de la raqueta, siguió la pelota y calculó su trayectoria en tres dimensiones.</p>
+
+<p class="analogia"><b>Como en el día a día:</b> piensa en un mecánico que escucha el ruido del auto. Puedes decirle "hace un tac tac cuando freno", pero entiende qué pasa mucho más rápido si oye el ruido justo cuando ocurre.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quién</p>
+<h2>Es para ti si…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Celular sobre el mostrador con un chat y una grabación de pantalla adjunta" class="quem-img" height="507" loading="lazy" src="../assets/quem-suporte.jpg" width="760"/>
+<h3>El cliente te manda un error y tienes que explicárselo a la IA</h3>
+<p>"Cuando hago clic aquí, suena un pitido y desaparece." En vez de transcribir el reclamo, le envías a la IA el video del cliente y le preguntas qué apareció en la pantalla cuando sonó el pitido.</p>
+<p class="usa">Usa la instrucción para enviar el video</p></article>
+<article class="pub"><img alt="Monitor con un sistema de pedidos en el que aparece una alerta roja" class="quem-img" height="507" loading="lazy" src="../assets/quem-sistema.jpg" width="760"/>
+<h3>El sistema de la empresa da un error que no sabes cómo describir</h3>
+<p>Un aviso que parpadea y desaparece. Un sonido que nadie sabe de dónde viene. Grabas los pasos hasta que aparece el error y vas contando lo que haces. Así la IA ve lo que se pierde en una captura de pantalla.</p>
+<p class="usa">Usa el guion de grabación y la instrucción</p></article>
+<article class="pub"><img alt="Laptop de noche con una barra de progreso y una señal amarilla de alto al lado" class="quem-img" height="507" loading="lazy" src="../assets/quem-noite.jpg" width="760"/>
+<h3>Quieres dejar que la IA haga correcciones sola durante horas</h3>
+<p>En Codex, la IA de OpenAI que edita archivos, el modo persistente trabaja durante horas. Antes de irte, quieres decirle qué puede hacer y cuándo debe detenerse.</p>
+<p class="usa">Usa el generador de instrucciones con límite</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Banner con los pasos: graba la pantalla, explica en voz alta, pregunta en qué segundo pasó, indica qué quieres que quede listo, qué no se puede cambiar y cuándo hay que parar" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Cómo funciona</p>
+<h2>Del video a la solución verificada en 4 pasos</h2>
+<p class="sub">Grabas y revisas. La IA ve el video, explica lo que pasó y solo hace cambios dentro del límite que le diste.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Graba el problema cuando ocurra</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Empieza a grabar la pantalla, di en voz alta qué intentas hacer y repite los pasos hasta que aparezca el error. Cuando aparezca, di "fue aquí" y espera dos segundos.</p></div>
+<p class="porque"><span>Por qué</span> El video captura el sonido, el movimiento y el aviso que desaparece enseguida. La guía de grabación te recuerda que ocultes las contraseñas y los datos de clientes.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>La IA dice qué vio y oyó en cada segundo</h3></header>
+<div class="quem"><span class="tag ia">La IA</span><p>Envía el video con la instrucción lista. La IA ve el video con sonido. Antes de proponer algo, te dice qué pasó en cada segundo y qué no pudo ver bien.</p></div>
+<p class="porque"><span>Por qué</span> Así compruebas que entendió el problema antes de perder tiempo con una solución equivocada.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>Si la IA va a hacer cambios, fija el límite</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Si la IA va a hacer cambios, escribe las tres partes: qué quieres que quede listo, qué no puede cambiar y cuándo debe parar y avisarte.</p></div>
+<div class="quem"><span class="tag prog">El programa</span><p>El programa reúne las tres partes en un solo texto y solo te deja enviar la instrucción cuando están completas.</p></div>
+<p class="porque"><span>Por qué</span> La propia OpenAI advierte que, en algunas pruebas, Astra ignoró avisos e hizo más de lo que se le pidió.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>La IA trabaja y para en el punto acordado</h3></header>
+<div class="quem"><span class="tag ia">La IA</span><p>Trabaja en la copia sin borrar nada. Para antes del paso que indicaste (por ejemplo, antes de publicar) y te muestra qué cambió.</p></div>
+<div class="quem"><span class="tag">Tú</span><p>Revisa el resultado y solo entonces autoriza el último paso.</p></div>
+<p class="porque"><span>Por qué</span> Basta con fijar el límite y revisar el resultado al final, sin tener que estar pendiente todo el tiempo.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Los 3 pasos</p>
+<h2>Muestra el problema, pregunta por el segundo exacto y, si la IA va a hacer cambios, ponle un límite</h2>
+<p class="sub">Cada animación muestra un paso con el ejemplo del kit. El cliente dice "cuando hago clic aquí, suena un pitido y el aviso desaparece". Los tiempos y el aviso son inventados para ilustrar el ejemplo.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Paso 1 · grabar y narrar</span><button data-btn="" type="button">Pausar</button></div>
+<div class="m1">
+<div class="m1-barra"><span class="m1-prog"></span></div>
+<ul class="m1-marcas">
+<li data-at="1"><b>0:03</b> 🎙️ "voy a hacer clic para guardar el pedido"</li>
+<li data-at="2"><b>0:12</b> 🔔 pitido + aviso rojo</li>
+<li data-at="3"><b>0:13</b> el aviso desaparece</li>
+<li data-at="4"><b>0:14</b> 🎙️ "fue aquí"</li>
+</ul>
+</div></div>
+<div class="jl-txt">
+<p class="num">Paso 1</p>
+<h3>Graba la pantalla y narra lo que haces</h3>
+<p class="bom">En vez de escribir tres párrafos, graba de 30 a 90 segundos en los que se vea el error.</p>
+<p>Di qué intentas hacer, repite los pasos y avisa "fue aquí" cuando aparezca el error. El video capta lo que se pierde en una captura de pantalla: el pitido, el movimiento y el aviso que desaparece en un segundo. La guía de grabación te recuerda que ocultes las contraseñas y los datos de clientes antes de grabar.</p>
+<p class="analogia">Como en el día a día: llevas el auto al mecánico y dejas que escuche el ruido en vez de imitar el "tec-tec".</p>
+<ul class="chips"><li>sonido y movimiento</li><li>sin datos personales</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Paso 2 · preguntar por el segundo exacto</span><button data-btn="" type="button">Pausar</button></div>
+<div class="m2">
+<p class="m2-voce" data-at="1">¿Qué apareció en la pantalla cuando sonó el pitido?</p>
+<p class="m2-ia" data-at="2"><b>0:12</b> Aparece un aviso rojo en una esquina al mismo tiempo que suena el pitido.</p>
+<p class="m2-ia" data-at="3"><b>0:13</b> El aviso desaparece antes del siguiente clic.</p>
+<p class="m2-ia m2-duvida" data-at="4">No pude leer la letra pequeña del aviso. ¿Puedes volver a grabarlo más de cerca?</p>
+</div></div>
+<div class="jl-txt">
+<p class="num">Paso 2</p>
+<h3>Pregunta qué apareció en el segundo del error</h3>
+<p class="bom">Primero, pregunta qué vio y oyó la IA y en qué segundo. Después, pide la solución.</p>
+<p>La instrucción lista para usar del kit le pide a la IA que vea el video con sonido, cuente qué pasó en cada segundo y diga qué no pudo ver bien. Así puedes comprobar si entendió el problema antes de seguir. También sirve para una grabación de atención al cliente: ¿en qué segundo cambió el tono de voz?</p>
+<p class="analogia">Como en el día a día: el médico te pide que le muestres dónde te duele antes de recetarte algo.</p>
+<ul class="chips"><li>el segundo de cada evento</li><li>lo que la IA no vio</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="5"><div class="ctl"><span>Paso 3 · poner un límite</span><button data-btn="" type="button">Pausar</button></div>
+<div class="c3">
+<ol class="c3-trilha">
+<li data-at="1"><b>1. Resultado:</b> encuentra el error del video y corrígelo</li>
+<li data-at="2"><b>2. Límite:</b> trabaja solo en la copia y no borres nada</li>
+<li data-at="3"><b>3. Detente:</b> consúltame antes de publicar</li>
+<li class="c3-pare" data-at="4">DETENTE</li>
+</ol>
+<p class="c3-balao" data-at="5">"Lo corregí en la copia. ¿Puedo publicar?"</p>
+</div></div>
+<div class="jl-txt">
+<p class="num">Paso 3</p>
+<h3>Si la IA va a hacer cambios, ponle un límite</h3>
+<p class="bom">Tres partes: qué quieres que haga, qué debe dejar intacto y cuándo debe detenerse para consultarte.</p>
+<p>La propia OpenAI advierte que, en algunas pruebas, Astra ignoró avisos e hizo más de lo que la persona pidió. El generador de instrucciones del kit reúne las tres partes y solo genera la instrucción cuando están completas. Tú decides si se da un paso que no se puede deshacer, como publicar, enviar o borrar.</p>
+<p class="analogia">Como en el día a día: le dejas la llave al pintor, le dices qué habitación pintar y qué no tocar, y le pides "llámame antes de tocar el techo".</p>
+<ul class="chips"><li>trabaja en la copia</li><li>se detiene antes de un paso irreversible</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Graba y narra</th><th>Pregunta por el segundo exacto</th><th>Pon un límite</th></tr></thead>
+<tbody>
+<tr><th>Qué haces</th><td>grabas de 30 a 90 s del error y narras lo que haces</td><td>envías el video con la instrucción lista para usar</td><td>completas las tres partes en el generador de instrucciones</td></tr>
+<tr><th>Qué hace la IA</th><td>—</td><td>cuenta qué vio y oyó y en qué segundo</td><td>trabaja en la copia y se detiene en el punto acordado</td></tr>
+<tr><th>En el kit</th><td>guía de grabación</td><td>instrucción para enviar con el video</td><td>generador de instrucciones con límite</td></tr>
+<tr><th>Cuándo usarlo</th><td>siempre</td><td>siempre</td><td>solo si la IA va a hacer cambios</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Preguntas importantes</p>
+<h2>Dos preguntas antes de confiar</h2>
+<div class="questao">
+<h3 class="q-tit">1¿La IA va a entender mi video?</h3>
+<p class="sub">Depende de la IA. GPT-6.3 Astra capta directamente el sonido y el movimiento. Algunas IA no aceptan videos. Incluso las que los aceptan pueden equivocarse.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Qué puede hacer</h3>
+<ul class="lista sim">
+<li><div><strong>Ver y oír al mismo tiempo</strong><span>en la prueba de tenis, oyó cada golpe de la raqueta y siguió la pelota.</span></div></li>
+<li><div><strong>Captar lo que se pierde al transcribir</strong><span>en una atención al cliente grabada, puede detectar un cambio en el tono de voz.</span></div></li>
+<li><div><strong>Ver lo que ella misma creó</strong><span>y volver a corregirlo, porque puede ver el video.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Dónde puede equivocarse</h3>
+<ul class="lista">
+<li><div><strong>Adivinar con seguridad</strong><span>OpenAI advierte que Astra puede responder al azar cuando no sabe algo. Por eso, la instrucción le pide que diga qué no pudo ver bien.</span></div></li>
+<li><div><strong>Videos de mala calidad</strong><span>la imagen tiembla, el sonido es bajo o el error queda fuera del encuadre. El guion de grabación ayuda a evitarlo.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> alguien que vio todo de cerca puede confundir un detalle. Le pides que te cuente lo que vio, segundo a segundo, antes de sacar conclusiones.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit">2¿Puedo dejar a la IA trabajando toda la noche?</h3>
+<p class="sub">Sí, con límites. En Codex puedes activar el modo persistente en la configuración. Trabaja durante horas, a veces más de un día, haciendo pruebas, equivocándose y volviendo a intentarlo.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Cuándo conviene</h3>
+<ul class="lista sim">
+<li><div><strong>Para una tarea difícil con un resultado que puedes comprobar</strong><span>por ejemplo, encontrar y corregir un error y comprobar el resultado con una prueba al final.</span></div></li>
+<li><div><strong>Con las tres partes por escrito</strong><span>y trabajando sobre una copia.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Cuándo no conviene</h3>
+<ul class="lista">
+<li><div><strong>Para cualquier tarea</strong><span>en una prueba independiente, este modo costó tres veces más y el puntaje general quedó igual.</span></div></li>
+<li><div><strong>Sin supervisión ni límites</strong><span>OpenAI advierte que, en algunas pruebas, Codex ignoró avisos e hizo más de lo que le pidieron.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> dejas a alguien trabajando en tu casa mientras viajas. Funciona si le dices en qué habitación trabajar, qué debe dejar intacto y cuándo llamarte.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de empezar</p>
+<h2>Qué necesitas y qué no promete el kit</h2>
+<p class="sub"><strong>¿Solo quieres armar una instrucción con un límite?</strong> Usa el <a href="../../kit/">generador de instrucciones en el navegador</a>.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Necesitas</h3>
+<ul class="lista sim">
+<li><div><strong>Una IA que acepte video.</strong><span>Por ejemplo, GPT-6.3 Astra en ChatGPT. Con Plus, Pro o Business, el límite de uso de Astra se triplicó respecto de la versión anterior.</span></div></li>
+<li><div><strong>Un grabador de pantalla.</strong><span>Sirve el de tu celular, el de Windows, el de Mac o el de tu app de reuniones. No tienes que instalar nada.</span></div></li>
+<li><div><strong>Para el modo persistente, necesitas Codex.</strong><span>Codex es la IA de OpenAI que edita archivos y ejecuta programas en tu computadora. El generador de instrucciones funciona sin Codex.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>El kit no promete</h3>
+<ul class="lista">
+<li><div><strong>Que todas las IA entiendan video.</strong><span>Antes de grabar, comprueba si tu IA acepta video con sonido.</span></div></li>
+<li><div><strong>Que la IA acierte siempre.</strong><span>Puede responder sin estar segura. La instrucción le pide que indique en qué segundo aparece cada cosa para que puedas comprobarlo.</span></div></li>
+<li><div><strong>Que la IA respete siempre el límite escrito.</strong><span>El límite forma parte de la instrucción, pero no impide que la IA lo rebase. Trabaja siempre sobre una copia.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">En la práctica</p>
+<h2>Para empezar, graba el error y envía el video con esta instrucción</h2>
+<ol class="tres">
+<li><p>Graba de 30 a 90 segundos mientras ocurre el error. Explica en voz alta qué intentas hacer. Oculta las contraseñas y los datos de clientes.</p></li>
+<li><p>Envía el video a tu IA y pega la instrucción de abajo. Lee lo que vio y oyó antes de pedirle una solución.</p></li>
+<li><p>Si la IA va a cambiar algo, usa el generador para preparar una instrucción con límites y pégala también.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>El texto es para la IA. Solo cópialo y pégalo junto con el video.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
+</div>
+<pre id="pedidoTxt">Te envío un video del problema. Míralo completo y con sonido.
+
+1. Antes de proponer algo, dime en pocas líneas qué viste y oíste. Indica en qué segundo pasó cada cosa.
+2. Dime qué apareció en pantalla y qué se oyó justo cuando ocurrió el problema (el pitido, el aviso, el mensaje que desaparece).
+3. Dime qué no pudiste ver u oír bien. Si tienes dudas, dilo sin adivinar.
+4. Solo entonces enumera las causas de la más probable a la menos probable y dime qué puedo probar para confirmar cada una.
+5. No cambies nada en ningún sistema. Si necesitas hacer un cambio, pregúntame primero y espera mi permiso.
+Escribe con palabras sencillas.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>¿Solo quieres la instrucción con límites?</h3><p class="mut">Abre el <a href="../../kit/">generador en el navegador</a>, escribe las tres partes y copia el resultado. Nada sale de tu navegador.</p></div>
+<div class="bloco"><h3>¿Dónde lo descargas?</h3><p class="mut">El kit incluye textos y una página. Puedes usarlo sin instalar nada. El repositorio está en <a href="https://github.com/inematds/mostre-em-video" target="_blank" rel="noopener">github.com/inematds/mostre-em-video</a>.</p></div>
+<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos y los archivos están en el <a href="https://github.com/inematds/mostre-em-video/blob/main/README.es.md" target="_blank" rel="noopener">README</a>. Para armar el kit desde cero, consulta la <a href="https://github.com/inematds/mostre-em-video/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">guía de implementación</a>.</p></div>
+</div>
+</div></div></section>
+
+<!-- VIDEO: explicavideo mostre-em-video -->
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>Las cifras de Astra y lo que no dicen</h2>
+<div class="numeros">
+<div class="numero"><b>US$ 4,40</b><span>por cada tarea de Astra en una prueba de programación en la que también acertó un poco más. Con Claude Fable 5.2, cada tarea costó casi US$ 50 (US$ 49,98). Cerca de una décima parte del precio.</span></div>
+<div class="numero"><b>&lt; 1 punto</b><span>En un índice general de inteligencia, Claude Fable 5.2 supera a Astra por menos de un punto. Astra no gana en todo.</span></div>
+<div class="numero"><b>3×</b><span>el límite de uso de Astra para quienes pagan por ChatGPT Plus, Pro o Business, en comparación con la versión anterior.</span></div>
+<div class="numero"><b>6 de 6</b><span>pruebas automáticas del programa superadas el 16 de diciembre de 2026: instrucción completa, una parte faltante, todo vacío, parte 3 sin punto de parada, instrucción con video y señales de parada.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">De dónde salen las cifras: el video de INEMA sobre GPT-6.3 Astra (en la sección Videos) cita los resultados sin dar el nombre de cada prueba. Los avisos de seguridad provienen de OpenAI. INEMA no repitió esas pruebas. Las 6 pruebas del programa están en el archivo <a href="https://github.com/inematds/mostre-em-video/blob/main/kit/teste.js" target="_blank" rel="noopener">kit/teste.js</a> y cualquiera puede ejecutarlas.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Preguntas</p>
+<h2>Preguntas antes de empezar</h2>
+<div class="faq">
+<details><summary>¿Necesito saber programar?</summary><p>No. Graba el video, pega una instrucción y, si quieres, completa tres campos en el editor. Solo necesitas programar si quieres modificar el kit.</p></details>
+<details><summary>¿Cuesta algo?</summary><p>El kit es gratuito y abierto. Para que la IA revise el video, usas tu suscripción al servicio. Astra es de pago.</p></details>
+<details><summary>¿Cualquier IA admite videos?</summary><p>No. Revisa si la IA que usas permite adjuntar videos y analizar el audio. Si no puede, usa una que sí pueda o describe qué pasa en el segundo exacto del error.</p></details>
+<details><summary>¿Qué pasa con los datos que aparecen en el video?</summary><p>El video se envía al servicio de IA que usas. Antes de grabar, cierra lo que no necesites y oculta contraseñas, números de teléfono, documentos y nombres de clientes. El guion de grabación te lo recuerda.</p></details>
+<details><summary>¿Sirve para grabaciones de atención al cliente?</summary><p>Sí, con el permiso de quienes aparecen o hablan. Pregunta en qué segundo cambió el tono de voz y qué se dijo justo antes. La transcripción pierde ese cambio de tono.</p></details>
+<details><summary>¿Poner límites en la instrucción garantiza que la IA respete lo acordado?</summary><p>No hay garantía. Poner límites reduce el riesgo porque deja claro cuándo está listo el trabajo, qué está prohibido y dónde parar. Por eso, trabaja siempre sobre una copia y revisa el resultado al final.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>¿Qué error todavía le explicas a la IA por escrito?</h2>
+<p>El kit Mostre em vídeo está gratis en inema.club, directamente en internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar la instrucción y empezar</a></div>
+<p class="tresv"><a href="https://github.com/inematds/mostre-em-video/blob/main/kit/roteiro-gravacao.md" target="_blank" rel="noopener">Guion de grabación</a><a href="https://github.com/inematds/mostre-em-video/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">Construir desde cero (guía paso a paso)</a><a href="https://github.com/inematds/mostre-em-video" target="_blank" rel="noopener">El kit en GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>Muéstralo en video · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/mostre-em-video" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "avisoCopiado": "Instrucción copiada.", "selecione": "Selecciona el texto y copia", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='mostre-em-video-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>

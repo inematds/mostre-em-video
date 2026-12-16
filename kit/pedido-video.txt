@@ -1,0 +1,8 @@
+Estou mandando um vídeo com o problema. Assista inteiro, com o som.
+
+1. Antes de propor qualquer coisa, me diga em poucas linhas o que você viu e ouviu, com o segundo de cada coisa.
+2. Diga o que apareceu na tela no segundo em que o problema acontece (o apito, o aviso, a mensagem que some).
+3. Diga o que você não conseguiu ver ou ouvir direito. Não chute: se não tiver certeza, diga.
+4. Só então me dê as causas mais prováveis, da mais para a menos provável, e o que eu testo para confirmar cada uma.
+5. Não mude nada em nenhum sistema. Se precisar mexer, me peça antes e espere o meu sim.
+Escreva em linguagem simples.
