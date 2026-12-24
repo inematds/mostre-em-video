@@ -52,6 +52,22 @@ There’s no installer. The kit consists of text files and a web page. The repos
 - A prompt can state your limits, so always work on a copy. In some tests, Astra ignored warnings and went beyond what the person asked for.
 - The Astra figures cited in the guide come from the INEMA video; INEMA did not reproduce them (cost per task, overall benchmark score, usage limit). Astra costs money and trails Claude Fable 5.2 by less than a point on one overall benchmark.
 
+## What’s in the kit
+
+This kit helps you show the AI a problem on video, without writing a wall of text, and give it a prompt with limits; the recording guide, both prompts, and the prompt builder are in Portuguese. Here’s what you get:
+
+**The main pieces**
+
+- **[Recording guide (in Portuguese)](kit/roteiro-gravacao.md)**: shows what to do before, during, and after recording a 30- to 90-second clip of the problem, without exposing personal information.
+- **[Prompt to send with the video](kit/pedido-video.txt)**: asks the AI to tell you what it saw and heard, with timestamps, before listing causes, and to change nothing without your OK.
+- **[Prompt builder with limits](kit/index.html)**: combines what you want done, what the AI should leave alone, and when it should stop into one prompt you can copy; if a part is missing, it tells you.
+- **[Sample prompt with limits](kit/pedido-com-limite.txt)**: comes with all three parts already written, with rules like no guessing and showing what changed at the end.
+
+**What else is included**
+
+- **[Playbook](PLAYBOOK.en.md)**: teaches you to build your own kit from scratch, with the steps and a ready-to-use prompt so the AI can build it with you.
+- **[Prompt builder tests](kit/teste.js)**: checks six situations, such as a missing part and a prompt with no stopping point. To run them, you need Node.js, a free program.
+
 ---
 
 ## Technical setup

@@ -52,6 +52,22 @@ Não há instalador: o kit são textos e uma página. O repositório é https://
 - O pedido com limite é uma instrução, não uma trava: trabalhe sempre numa cópia. Em alguns testes, o Astra passou por cima de avisos e fez mais do que a pessoa pediu.
 - Os números do Astra citados no guia (custo por tarefa, índice geral, limite de uso) vêm do vídeo do INEMA e não foram refeitos pelo INEMA. O Astra não é grátis e não ganha em tudo: num índice geral, o Claude Fable 5.2 fica menos de um ponto à frente.
 
+## O que vem no kit
+
+Este kit serve para você mostrar um problema à IA em vídeo, sem escrever textão, e dar a ela um pedido com limite; o roteiro, os dois pedidos e o montador estão em português. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Roteiro de gravação](kit/roteiro-gravacao.md)**: mostra o que fazer antes, durante e depois de gravar 30 a 90 segundos do problema, sem expor dados pessoais.
+- **[Pedido para mandar com o vídeo](kit/pedido-video.txt)**: pede que a IA diga o que viu e ouviu, com o segundo, antes das causas, e que não mude nada sem o seu sim.
+- **[Montador do pedido com limite](kit/index.html)**: junta o que você quer pronto, onde a IA não mexe e quando ela para num texto para copiar; se falta uma parte, avisa.
+- **[Exemplo de pedido com limite](kit/pedido-com-limite.txt)**: traz as três partes já escritas, com regras como não chutar e mostrar no fim o que mudou.
+
+**O que vem junto**
+
+- **[Playbook](PLAYBOOK.md)**: ensina a montar o seu próprio kit do zero, com os passos e um pedido pronto para a IA construir com você.
+- **[Testes do montador](kit/teste.js)**: confere seis situações, como parte faltando e pedido sem hora de parar. Para rodar, precisa do Node.js, um programa grátis.
+
 ---
 
 ## Instalação técnica

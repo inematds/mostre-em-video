@@ -52,6 +52,22 @@ El kit consta de archivos de texto y una página, así que no necesitas un insta
 - El pedido con límites funciona como una instrucción. Trabaja siempre en una copia. En algunas pruebas, Astra pasó por alto los avisos e hizo más de lo que la persona le pidió.
 - Las cifras de Astra que cita la guía vienen del video de INEMA; INEMA no las reprodujo (costo por tarea, índice general y límite de uso). Astra es de pago y sus resultados varían según la medida. En un índice general, Claude Fable 5.2 le lleva menos de un punto de ventaja.
 
+## Qué incluye el kit
+
+Este kit te ayuda a mostrarle un problema a la IA en video, sin escribir tres párrafos de explicación, y a darle una instrucción con límites; la guía de grabación, las dos instrucciones y el generador están en portugués. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Guía de grabación (en portugués)](kit/roteiro-gravacao.md)**: muestra qué hacer antes, durante y después de grabar de 30 a 90 segundos del problema, sin exponer datos personales.
+- **[Instrucción para enviar con el video](kit/pedido-video.txt)**: pide que la IA diga qué vio y qué oyó, con el segundo, antes de hablar de las causas, y que no cambie nada sin tu aprobación.
+- **[Generador de instrucciones con límites](kit/index.html)**: reúne en un texto para copiar qué quieres que quede listo, qué debe dejar intacto la IA y cuándo debe parar; si falta una parte, te avisa.
+- **[Ejemplo de instrucción con límites](kit/pedido-com-limite.txt)**: trae las tres partes ya escritas, con reglas como no adivinar y mostrar al final qué cambió.
+
+**Qué más incluye**
+
+- **[Playbook](PLAYBOOK.es.md)**: enseña a armar tu propio kit desde cero, con los pasos y una instrucción lista para que la IA lo construya contigo.
+- **[Pruebas del generador](kit/teste.js)**: revisan seis situaciones, como una parte que falta o una instrucción sin punto de parada. Para ejecutarlas, necesitas Node.js, un programa gratuito.
+
 ---
 
 ## Instalación técnica
