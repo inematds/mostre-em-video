@@ -52,6 +52,13 @@ There’s no installer. The kit consists of text files and a web page. The repos
 - A prompt can state your limits, so always work on a copy. In some tests, Astra ignored warnings and went beyond what the person asked for.
 - The Astra figures cited in the guide come from the INEMA video; INEMA did not reproduce them (cost per task, overall benchmark score, usage limit). Astra costs money and trails Claude Fable 5.2 by less than a point on one overall benchmark.
 
+## How much it costs
+
+The guide, the recording guide, the prompts, and the prompt builder are free. All you need is access to an AI that accepts video with sound, and it uses your plan's usage limit. The kit doesn't charge per use or ask for an API key. To find out what a subscription costs, check the price on the official site.
+
+- **🧠 AI:** Watches the video with sound, tells you what it saw and heard, points out the causes, and, if you allow it, makes the fix. All of this uses your plan's usage limit.
+- **⚙️ Software, no AI:** The prompt builder puts the three parts of the prompt together in your browser, with no AI and without sending what you write. The screen recorder is the one you already have.
+
 ## What’s in the kit
 
 This kit helps you show the AI a problem on video, without writing a wall of text, and give it a prompt with limits; the recording guide, both prompts, and the prompt builder are in Portuguese. Here’s what you get:

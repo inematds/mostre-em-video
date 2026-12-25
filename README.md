@@ -52,6 +52,13 @@ Não há instalador: o kit são textos e uma página. O repositório é https://
 - O pedido com limite é uma instrução, não uma trava: trabalhe sempre numa cópia. Em alguns testes, o Astra passou por cima de avisos e fez mais do que a pessoa pediu.
 - Os números do Astra citados no guia (custo por tarefa, índice geral, limite de uso) vêm do vídeo do INEMA e não foram refeitos pelo INEMA. O Astra não é grátis e não ganha em tudo: num índice geral, o Claude Fable 5.2 fica menos de um ponto à frente.
 
+## Quanto custa
+
+O guia, o roteiro, os pedidos e o montador são grátis. Você só precisa ter acesso a uma IA que aceite vídeo com som, e ela gasta o limite do seu plano. O kit não cobra por uso nem pede chave de API. Para saber o valor da assinatura, confira o preço no site oficial.
+
+- **🧠 IA:** Assiste ao vídeo com som, diz o que viu e ouviu, aponta as causas e, se você deixar, faz a correção. Tudo isso gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** O montador junta as três partes do pedido no seu navegador, sem IA e sem enviar o que você escreve. O gravador de tela é o que você já tem.
+
 ## O que vem no kit
 
 Este kit serve para você mostrar um problema à IA em vídeo, sem escrever textão, e dar a ela um pedido com limite; o roteiro, os dois pedidos e o montador estão em português. Para isso, você recebe:

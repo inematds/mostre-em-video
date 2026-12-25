@@ -52,6 +52,13 @@ El kit consta de archivos de texto y una página, así que no necesitas un insta
 - El pedido con límites funciona como una instrucción. Trabaja siempre en una copia. En algunas pruebas, Astra pasó por alto los avisos e hizo más de lo que la persona le pidió.
 - Las cifras de Astra que cita la guía vienen del video de INEMA; INEMA no las reprodujo (costo por tarea, índice general y límite de uso). Astra es de pago y sus resultados varían según la medida. En un índice general, Claude Fable 5.2 le lleva menos de un punto de ventaja.
 
+## Cuánto cuesta
+
+La guía, la guía de grabación, las instrucciones y el generador son gratis. Solo necesitas tener acceso a una IA que acepte video con sonido, y esa IA gasta el límite de tu plan. El kit no cobra por uso ni pide clave de API. Para saber cuánto cuesta la suscripción, consulta el precio en el sitio oficial.
+
+- **🧠 IA:** Ve el video con sonido, dice qué vio y qué oyó, indica las causas y, si la dejas, hace la corrección. Todo eso gasta el límite de tu plan.
+- **⚙️ Programa, sin IA:** El generador une las tres partes de la instrucción en tu navegador, sin IA y sin enviar lo que escribes. El grabador de pantalla es el que ya tienes.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a mostrarle un problema a la IA en video, sin escribir tres párrafos de explicación, y a darle una instrucción con límites; la guía de grabación, las dos instrucciones y el generador están en portugués. Para eso, recibes lo siguiente:
